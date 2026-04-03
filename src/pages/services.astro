@@ -1,0 +1,167 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const services = [
+  {
+    id: 'shop-drawings',
+    icon: '📐',
+    title: 'Shop Drawings & Proofing',
+    desc: `Production drawings are the backbone of any successful large format or signage project. We produce comprehensive shop drawings that your fabricators and installers can actually work from — dimensioned layouts, material callouts, panel breakdowns, and colour references.
+
+Our proofing process is thorough: we check spelling, colour accuracy, substrate compatibility, and dimensional correctness before anything goes to print. Catching a mistake at the proof stage costs nothing. Catching it on the substrate is expensive.`,
+    image: '/images/Shop_Drawing.png',
+  },
+  {
+    id: 'technical-proofing',
+    icon: '🔩',
+    title: 'Technical Proofing',
+    desc: `Beyond standard proofing, technical proofing digs into the fabrication details. We review structural drawings, check specifications against the brief, and flag any issues with tolerances, fixing methods, or print-ready file specs.
+
+Where required, we can produce STL files for CNC or routed components, ensuring your 3D elements are cut correctly first time.`,
+    image: '/images/tech_draw.png',
+    lightboxImage: '/images/tag board.png',
+  },
+  {
+    id: '3d-vis',
+    icon: '🧊',
+    title: '3D Visualisations',
+    desc: `A 3D render bridges the gap between the brief and the build. We create spatial design renderings that show clients and installers exactly how a sign or branded environment will look in context — before a single panel is cut.
+
+Useful for client approvals, installation briefings, and sales presentations. We work with complex architectural environments and can composite renders into real photography.`,
+    image: '/images/3D_visual.png',
+  },
+  {
+    id: 'fleet',
+    icon: '🚚',
+    title: 'Fleet Graphics Design',
+    desc: `Vehicle wraps need to work across multiple vehicle configurations, be easy to install, and survive real-world conditions. We design fleet graphics with the installer in mind — clear panel breaks, wrap guides, and installation notes included as standard.
+
+From a single van to a full fleet, we provide production-ready artwork with the documentation needed to get a consistent result across every vehicle.`,
+    image: '/images/van_wrap_mint.png',
+  },
+  {
+    id: 'typesetting',
+    icon: '📄',
+    title: 'Typesetting & Publishing',
+    desc: `Clean, professional layout work for printed collateral. From menus and brochures to catalogues and technical manuals, we handle typesetting with attention to readability, print-safe margins, bleed, and colour.
+
+If you have InDesign, Affinity Publisher, or PDF-based documents that need professional finishing, we can help.`,
+    image: '/images/typesetting.jpg',
+  },
+];
+---
+
+<Layout title="Services" description="Prepress and print production services including shop drawings, 3D visualisations, fleet graphics, and more.">
+
+  <!-- Page header -->
+  <section class="pt-20 pb-16 bg-[#070b14]">
+    <div class="max-w-7xl mx-auto px-6">
+      <span class="text-blue-400 text-sm font-semibold tracking-widest uppercase">What We Offer</span>
+      <h1 class="text-5xl md:text-6xl font-black mt-3 mb-5">Services</h1>
+      <p class="text-gray-400 text-xl max-w-2xl">
+        Specialist prepress and production support across the full print and signage workflow.
+      </p>
+    </div>
+  </section>
+
+  <!-- Services list -->
+  <section class="pb-24 bg-[#070b14]">
+    <div class="max-w-7xl mx-auto px-6 space-y-6">
+      {services.map((s, i) => (
+        <div
+          id={s.id}
+          class={`card-glow bg-[#111827] border border-white/5 rounded-2xl overflow-hidden flex flex-col ${i % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'}`}
+        >
+          <!-- Image -->
+          <div class="md:w-2/5 flex-shrink-0 cursor-zoom-in" onclick={`openLightbox('${s.lightboxImage ?? s.image}', '${s.title}')`}>
+            <img
+              src={s.image}
+              alt={s.title}
+              class="w-full h-64 md:h-full object-cover hover:opacity-90 transition-opacity duration-150"
+            />
+          </div>
+          <!-- Text -->
+          <div class="p-10 flex flex-col justify-center">
+            <div class="text-4xl mb-4">{s.icon}</div>
+            <h2 class="text-white text-2xl md:text-3xl font-black mb-5">{s.title}</h2>
+            {s.desc.split('\n\n').map(para => (
+              <p class="text-gray-400 leading-relaxed mb-4">{para}</p>
+            ))}
+            <a
+              href="/quote"
+              class="mt-4 self-start inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white font-semibold px-6 py-3 rounded-xl transition-colors duration-150"
+            >
+              Get a quote for this
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Bottom CTA -->
+  <section class="py-20 bg-gradient-to-r from-blue-900/40 via-blue-800/20 to-purple-900/40 border-y border-white/5">
+    <div class="max-w-3xl mx-auto px-6 text-center">
+      <h2 class="text-4xl font-black mb-5">Not sure what you need?</h2>
+      <p class="text-gray-300 text-lg mb-8">
+        Describe your project and we'll work out the best way to help.
+      </p>
+      <a href="/contact" class="inline-flex items-center gap-2 border border-white/20 hover:border-blue-500 text-white font-semibold px-8 py-4 rounded-xl transition-all duration-150 hover:bg-blue-900/20 mr-4">
+        Send a message
+      </a>
+      <a href="/quote" class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white font-bold px-8 py-4 rounded-xl transition-colors duration-150">
+        Get a Quote
+      </a>
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  <div
+    id="lightbox"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 p-4"
+    onclick="closeLightbox()"
+  >
+    <button
+      class="absolute top-4 right-4 text-white bg-white/10 hover:bg-white/20 rounded-full w-10 h-10 flex items-center justify-center text-xl transition-colors"
+      onclick="closeLightbox()"
+    >✕</button>
+    <img
+      id="lightbox-img"
+      src=""
+      alt=""
+      class="max-w-full max-h-[90vh] object-contain rounded-lg shadow-2xl"
+      onclick="event.stopPropagation()"
+    />
+  </div>
+
+</Layout>
+
+<script>
+  function openLightbox(src: string, alt: string) {
+    const lb = document.getElementById('lightbox')!;
+    const img = document.getElementById('lightbox-img') as HTMLImageElement;
+    img.src = src;
+    img.alt = alt;
+    lb.classList.remove('hidden');
+    lb.classList.add('flex');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    const lb = document.getElementById('lightbox')!;
+    lb.classList.add('hidden');
+    lb.classList.remove('flex');
+    document.body.style.overflow = '';
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeLightbox();
+  });
+
+  // expose to inline onclick handlers
+  (window as any).openLightbox = openLightbox;
+  (window as any).closeLightbox = closeLightbox;
+</script>

@@ -1,0 +1,110 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const tutorials = [
+  {
+    slug: 'deepnest',
+    title: 'Deepnest for Print & Cut Workflows',
+    category: 'Nesting & Optimisation',
+    status: 'published',
+    image: '/images/deepnest.png',
+    summary: 'Deepnest is a free, open-source true-shape nesting application designed for laser cutters, plasma cutters, and CNC machines. This tutorial covers how to use it effectively within print and cut workflows — saving material and reducing waste.',
+    tags: ['Deepnest', 'Nesting', 'CNC', 'Open Source'],
+  },
+];
+
+const upcoming = [
+  { title: 'Automation Workflows with n8n', category: 'Automation', eta: 'Coming soon' },
+  { title: 'Automation Workflows with Make.com', category: 'Automation', eta: 'Coming soon' },
+  { title: 'Open Source Tools for Signage Production', category: 'Tools', eta: 'In development' },
+];
+---
+
+<Layout title="Tutorials" description="A growing library of tutorials on prepress, print production, nesting, and open-source tools for the signage and large format industry.">
+
+  <!-- Page header -->
+  <section class="pt-20 pb-16 bg-[#070b14]">
+    <div class="max-w-7xl mx-auto px-6">
+      <span class="text-blue-400 text-sm font-semibold tracking-widest uppercase">Learning Resources</span>
+      <h1 class="text-5xl md:text-6xl font-black mt-3 mb-5">Tutorials</h1>
+      <p class="text-gray-400 text-xl max-w-2xl leading-relaxed">
+        A living repository — continuously evolving as we uncover new techniques through hands-on research and creative development.
+        Rather than mainstream tools, we focus on lesser-known but powerful software in the graphics industry.
+      </p>
+    </div>
+  </section>
+
+  <!-- Published tutorials -->
+  <section class="pb-16 bg-[#070b14]">
+    <div class="max-w-7xl mx-auto px-6">
+      <h2 class="text-2xl font-bold text-white mb-8">Published</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        {tutorials.map(t => (
+          <article class="card-glow bg-[#111827] border border-white/5 rounded-2xl overflow-hidden group">
+            <div class="overflow-hidden aspect-video">
+              <img
+                src={t.image}
+                alt={t.title}
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+            </div>
+            <div class="p-8">
+              <div class="flex items-center gap-3 mb-4">
+                <span class="text-blue-400 text-xs font-semibold uppercase tracking-wider">{t.category}</span>
+                <span class="inline-block w-1 h-1 rounded-full bg-gray-600"></span>
+                <span class="text-green-400 text-xs font-medium">Published</span>
+              </div>
+              <h3 class="text-white text-xl font-black mb-3 group-hover:text-blue-400 transition-colors">
+                {t.title}
+              </h3>
+              <p class="text-gray-400 text-sm leading-relaxed mb-5">{t.summary}</p>
+              <div class="flex flex-wrap gap-2 mb-6">
+                {t.tags.map(tag => (
+                  <span class="text-xs bg-white/5 border border-white/10 text-gray-400 px-3 py-1 rounded-full">{tag}</span>
+                ))}
+              </div>
+              <a
+                href={`/tutorials/${t.slug}`}
+                class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white font-semibold px-5 py-2.5 rounded-lg text-sm transition-colors"
+              >
+                Read tutorial
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Upcoming tutorials -->
+  <section class="py-16 bg-[#0d1424] border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-6">
+      <h2 class="text-2xl font-bold text-white mb-2">Coming Up</h2>
+      <p class="text-gray-500 text-sm mb-8">Tutorials currently in development or planned.</p>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        {upcoming.map(u => (
+          <div class="bg-[#111827] border border-white/5 border-dashed rounded-2xl p-6 opacity-70">
+            <span class="text-blue-400 text-xs font-semibold uppercase tracking-wider">{u.category}</span>
+            <h3 class="text-white font-bold text-lg mt-2 mb-3">{u.title}</h3>
+            <span class="text-xs text-gray-500 bg-white/5 px-3 py-1 rounded-full">{u.eta}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter / notify -->
+  <section class="py-20 bg-gradient-to-r from-blue-900/40 via-blue-800/20 to-purple-900/40 border-y border-white/5">
+    <div class="max-w-xl mx-auto px-6 text-center">
+      <h2 class="text-3xl font-black mb-4">Want to be notified?</h2>
+      <p class="text-gray-300 mb-8">Drop us a message and we'll let you know when new tutorials are published.</p>
+      <a href="/contact" class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white font-bold px-8 py-4 rounded-xl transition-colors">
+        Get in touch
+      </a>
+    </div>
+  </section>
+
+</Layout>

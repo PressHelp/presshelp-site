@@ -1,0 +1,147 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = 'Expert prepress and print production support for large format, signage, and print industries.' } = Astro.props;
+const currentPath = Astro.url.pathname;
+
+const navLinks = [
+  { href: '/',           label: 'Home' },
+  { href: '/services',   label: 'Services' },
+  { href: '/work',       label: 'IT Services' },
+  { href: '/tutorials',  label: 'Tutorials' },
+  { href: '/contact',    label: 'Contact' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <title>{title} — PressHelp</title>
+    <link rel="icon" type="image/svg+xml" href="/logos/Press_help_logo_circle.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  </head>
+  <body class="min-h-screen flex flex-col">
+
+    <!-- NAV -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+      <nav class="nav-blur border-b border-white/5 bg-[#070b14]/80">
+        <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+          <!-- Logo -->
+          <a href="/" class="flex items-center gap-2">
+            <img src="/logos/Press_help_logo.svg" alt="PressHelp" class="h-16 w-auto" />
+          </a>
+
+          <!-- Desktop nav -->
+          <div class="hidden md:flex items-center gap-1">
+            {navLinks.map(link => (
+              <a
+                href={link.href}
+                class={`px-4 py-2 rounded-lg text-sm font-medium transition-colors duration-150 ${
+                  currentPath === link.href
+                    ? 'text-white bg-white/10'
+                    : 'text-gray-400 hover:text-white hover:bg-white/5'
+                }`}
+              >
+                {link.label}
+              </a>
+            ))}
+          </div>
+
+          <!-- CTA -->
+          <a
+            href="/quote"
+            class="hidden md:inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold px-4 py-2 rounded-lg transition-colors duration-150"
+          >
+            Get a Quote
+          </a>
+
+          <!-- Mobile menu button -->
+          <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-gray-400 hover:text-white hover:bg-white/5" aria-label="Open menu">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-white/5 px-6 py-4 space-y-1">
+          {navLinks.map(link => (
+            <a
+              href={link.href}
+              class={`block px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
+                currentPath === link.href ? 'text-white bg-white/10' : 'text-gray-400 hover:text-white hover:bg-white/5'
+              }`}
+            >
+              {link.label}
+            </a>
+          ))}
+          <a href="/quote" class="block mt-2 text-center bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold px-4 py-2 rounded-lg transition-colors">
+            Get a Quote
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- PAGE CONTENT -->
+    <main class="flex-1 pt-16">
+      <slot />
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-white/8 bg-[#070b14] mt-auto">
+      <div class="max-w-7xl mx-auto px-6 py-12">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+          <!-- Brand -->
+          <div>
+            <img src="/logos/Press_help_logo.svg" alt="PressHelp" class="h-8 w-auto mb-4" />
+            <p class="text-gray-400 text-sm leading-relaxed">
+              Expert prepress and print production support for large format, signage, and print industries. Based in Queensland, Australia.
+            </p>
+          </div>
+          <!-- Links -->
+          <div>
+            <h3 class="text-white font-semibold text-sm mb-4 uppercase tracking-wider">Pages</h3>
+            <ul class="space-y-2">
+              {navLinks.map(link => (
+                <li>
+                  <a href={link.href} class="text-gray-400 hover:text-white text-sm transition-colors">{link.label}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <!-- Contact -->
+          <div>
+            <h3 class="text-white font-semibold text-sm mb-4 uppercase tracking-wider">Get in Touch</h3>
+            <a href="/quote" class="inline-block bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition-colors mb-4">
+              Get a Quote
+            </a>
+            <p class="text-gray-400 text-sm">
+              <a href="/contact" class="hover:text-white transition-colors">Send a message →</a>
+            </p>
+          </div>
+        </div>
+        <div class="mt-10 pt-6 border-t border-white/5 flex flex-col sm:flex-row justify-between items-center gap-4">
+          <p class="text-gray-500 text-sm">&copy; {new Date().getFullYear()} PressHelp. All rights reserved.</p>
+          <p class="text-gray-600 text-xs">Queensland, Australia</p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Mobile menu toggle
+      const btn = document.getElementById('mobile-menu-btn');
+      const menu = document.getElementById('mobile-menu');
+      btn?.addEventListener('click', () => menu?.classList.toggle('hidden'));
+    </script>
+  </body>
+</html>

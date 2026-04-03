@@ -1,0 +1,122 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const services = [
+  {
+    id: 'windows-linux',
+    icon: '🐧',
+    title: 'Ditch Windows 10 — Try Linux',
+    desc: `Microsoft is telling you your perfectly good PC can't run Windows 11. Before you throw it out or spend money on a new one, consider this: Linux runs beautifully on older hardware and it's far easier than you think.
+
+Modern Linux distributions like Ubuntu and Linux Mint look and feel familiar, run Office alternatives out of the box, and will breathe years of extra life into a machine you already own. We'll migrate you across, set everything up, and make sure you're comfortable before we're done.`,
+    badge: 'Windows 10 End of Life — Oct 2025',
+  },
+  {
+    id: 'mac-revival',
+    icon: '🍎',
+    title: 'Mac Running Poorly? You Have Options.',
+    desc: `Apple stops supporting older Macs sooner than most people realise — but that doesn't mean your machine is dead. A Mac that's slow, struggling with updates, or just feeling tired can often be brought back to life without spending a cent on new hardware.
+
+We assess what's actually slowing it down, whether that's a failing drive, low RAM, a bloated OS, or something simpler, and give you an honest picture of what's worth fixing and what isn't. No upselling. Just straight advice and practical solutions.`,
+    badge: null,
+  },
+  {
+    id: 'ssd-upgrade',
+    icon: '💾',
+    title: 'SSD & Hard Drive Upgrades',
+    desc: `If your computer takes forever to start up, freezes randomly, or just feels sluggish across the board, there's a good chance the culprit is the hard drive. Replacing an old spinning hard drive with a modern SSD is one of the most dramatic improvements you can make to any PC or Mac.
+
+Boot times can drop from minutes to seconds. Applications open instantly. The machine feels new again — for a fraction of the cost of replacing it. We handle the swap and migrate your existing data so you don't lose a thing.`,
+    badge: 'Most Popular Fix',
+  },
+  {
+    id: 'ram-upgrade',
+    icon: '🧠',
+    title: 'RAM Upgrades',
+    desc: `Not enough memory is the other common reason computers slow to a crawl, especially when running a browser, a few apps, and a video call at the same time. More RAM means your machine can handle it all without constantly shuffling data in and out of storage.
+
+We'll check whether your machine can be upgraded (not all can), source the right RAM, and fit it for you. Often paired with an SSD upgrade for a complete refresh.`,
+    badge: null,
+  },
+  {
+    id: 'virus-cleanup',
+    icon: '🛡️',
+    title: 'Virus & Malware Cleanup',
+    desc: `Pop-ups you didn't ask for. A browser homepage that changed itself. A computer that's suddenly slow or behaving strangely. These are common signs of malware — and they're fixable.
+
+We'll remove the infection, check for anything else that shouldn't be there, tighten up your security settings, and make sure you've got proper protection going forward. We'll also walk you through what happened and how to avoid it next time.`,
+    badge: null,
+  },
+  {
+    id: 'new-pc-setup',
+    icon: '🖥️',
+    title: 'New PC Setup',
+    desc: `Just bought a new computer? Getting it set up properly from the start makes a real difference. Out-of-the-box Windows machines come loaded with bloatware, weak default security settings, and software you'll never use.
+
+We strip it back, set it up securely, install what you actually need, migrate your files and settings from your old machine, and hand it back ready to use — not ready to spend another hour configuring.`,
+    badge: null,
+  },
+];
+---
+
+<Layout title="IT Services" description="Practical IT support for home and small business — Linux migration, Mac revival, SSD upgrades, RAM, virus cleanup and more.">
+
+  <!-- Page header -->
+  <section class="pt-20 pb-16 bg-[#070b14]">
+    <div class="max-w-7xl mx-auto px-6">
+      <span class="text-blue-400 text-sm font-semibold tracking-widest uppercase">Tech Support</span>
+      <h1 class="text-5xl md:text-6xl font-black mt-3 mb-5">IT Services</h1>
+      <p class="text-gray-400 text-xl max-w-2xl">
+        Practical, no-nonsense tech help for home users and small business. Get more out of the hardware you already own.
+      </p>
+    </div>
+  </section>
+
+  <!-- Services list -->
+  <section class="pb-24 bg-[#070b14]">
+    <div class="max-w-7xl mx-auto px-6 space-y-6">
+      {services.map((s, i) => (
+        <div
+          id={s.id}
+          class="card-glow bg-[#111827] border border-white/5 rounded-2xl p-10 flex flex-col md:flex-row md:items-start gap-8"
+        >
+          <div class="flex-shrink-0 text-5xl">{s.icon}</div>
+          <div class="flex flex-col justify-center">
+            {s.badge && (
+              <span class="inline-block self-start mb-3 text-xs font-semibold uppercase tracking-wider bg-blue-600/20 text-blue-400 border border-blue-500/30 px-3 py-1 rounded-full">
+                {s.badge}
+              </span>
+            )}
+            <h2 class="text-white text-2xl md:text-3xl font-black mb-5">{s.title}</h2>
+            {s.desc.split('\n\n').map(para => (
+              <p class="text-gray-400 leading-relaxed mb-4">{para}</p>
+            ))}
+            <a
+              href="/contact"
+              class="mt-2 self-start inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white font-semibold px-6 py-3 rounded-xl transition-colors duration-150"
+            >
+              Get in touch
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Bottom CTA -->
+  <section class="py-20 bg-gradient-to-r from-blue-900/40 via-blue-800/20 to-purple-900/40 border-y border-white/5">
+    <div class="max-w-3xl mx-auto px-6 text-center">
+      <h2 class="text-4xl font-black mb-5">Not sure what you need?</h2>
+      <p class="text-gray-300 text-lg mb-8">
+        Describe what's going on and we'll work out the best way to help.
+      </p>
+      <a href="/contact" class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white font-bold px-10 py-4 rounded-xl transition-colors">
+        Send a message
+      </a>
+    </div>
+  </section>
+
+</Layout>

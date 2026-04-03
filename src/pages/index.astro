@@ -1,0 +1,185 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const services = [
+  {
+    icon: '📐',
+    title: 'Shop Drawings & Proofing',
+    desc: 'Comprehensive production blueprints and proofing that catch errors before they reach the shop floor.',
+    href: '/services#shop-drawings',
+  },
+  {
+    icon: '🔩',
+    title: 'Technical Proofing',
+    desc: 'Detailed fabrication specifications with STL export, ensuring your builds are production-ready.',
+    href: '/services#technical-proofing',
+  },
+  {
+    icon: '🧊',
+    title: '3D Visualisations',
+    desc: 'Spatial design rendering that gives installers and clients a clear picture before a panel is cut.',
+    href: '/services#3d-vis',
+  },
+  {
+    icon: '🏪',
+    title: 'Shopfront Branding & Setup',
+    desc: 'End-to-end multi-location rollout coordination, keeping brand consistency across every site.',
+    href: '/services#shopfront',
+  },
+  {
+    icon: '🚚',
+    title: 'Fleet Graphics Design',
+    desc: 'Vehicle graphics with detailed installation guidance — from concept through to wrap-ready artwork.',
+    href: '/services#fleet',
+  },
+  {
+    icon: '📄',
+    title: 'Typesetting & Publishing',
+    desc: 'Full publishing and layout services, from single-page flyers to complex multi-page documents.',
+    href: '/services#typesetting',
+  },
+];
+
+const clients = [
+  { name: 'Signs Etc',  logo: '/client-logos/signs_etc.png' },
+  { name: 'Keatos',     logo: '/client-logos/keatos-logo-.png' },
+  { name: 'Clegg',      logo: '/client-logos/CLEGG_Logo_2021_edited.png' },
+  { name: 'Fab',        logo: '/client-logos/fab.png' },
+  { name: 'AP',         logo: '/client-logos/AP_logo.png' },
+  { name: 'Jacks',      logo: '/client-logos/jacks.png' },
+];
+---
+
+<Layout title="Home" description="Don't let workload bottlenecks slow you down. Expert prepress support, when you need it.">
+
+  <!-- HERO -->
+  <section class="min-h-[90vh] flex items-center bg-[#070b14]">
+    <div class="w-full max-w-7xl mx-auto px-6 py-24 flex flex-col md:flex-row items-center gap-16">
+
+      <!-- Logo -->
+      <div class="flex-shrink-0 fade-in-up delay-1">
+        <img
+          src="/press-help-logo-circle.svg"
+          alt="Press Help"
+          class="w-64 h-64 md:w-80 md:h-80 transition-all duration-300 hover:drop-shadow-[0_0_30px_rgba(59,130,246,0.7)]"
+        />
+      </div>
+
+      <!-- Text -->
+      <div class="flex-1">
+        <span class="inline-block text-blue-400 text-sm font-semibold tracking-widest uppercase mb-6 fade-in-up delay-1">
+          Prepress &amp; Print Production
+        </span>
+        <h1 class="text-5xl md:text-6xl font-black leading-tight mb-6 text-white fade-in-up delay-2">
+          Don't let workload bottlenecks slow you down.
+        </h1>
+        <p class="text-gray-300 text-xl leading-relaxed mb-10 fade-in-up delay-3">
+          Expert prepress support, when you need it.
+        </p>
+        <div class="flex flex-wrap gap-4 fade-in-up delay-4">
+          <a href="/quote" class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white font-bold px-8 py-4 rounded-xl text-lg transition-all duration-150 hover:scale-105">
+            Get a Quote
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg>
+          </a>
+          <a href="/work" class="inline-flex items-center gap-2 border border-white/20 hover:border-white/40 text-white font-semibold px-8 py-4 rounded-xl text-lg transition-all duration-150 hover:bg-white/5">
+            See Our Work
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="py-24 bg-[#070b14]">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-16">
+        <span class="text-blue-400 text-sm font-semibold tracking-widest uppercase">What We Do</span>
+        <h2 class="text-4xl md:text-5xl font-black mt-3 mb-4">Services</h2>
+        <p class="text-gray-400 text-lg max-w-2xl mx-auto">
+          From technical drawings to 3D renders, we handle the production support work so your team can focus on what they do best.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {services.map((s) => (
+          <a href={s.href} class="card-glow group block bg-[#111827] border border-white/5 rounded-2xl p-8 hover:border-blue-500/30">
+            <div class="text-4xl mb-5">{s.icon}</div>
+            <h3 class="text-white font-bold text-xl mb-3 group-hover:text-blue-400 transition-colors">{s.title}</h3>
+            <p class="text-gray-400 text-sm leading-relaxed">{s.desc}</p>
+            <div class="mt-6 text-blue-400 text-sm font-medium flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+              Learn more
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </div>
+          </a>
+        ))}
+      </div>
+
+      <div class="text-center mt-12">
+        <a href="/services" class="inline-flex items-center gap-2 border border-white/15 hover:border-blue-500/50 text-gray-300 hover:text-white font-medium px-6 py-3 rounded-xl transition-all duration-150">
+          View all services
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALUE PROPS -->
+  <section class="py-20 bg-[#0d1424]">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+        <div class="p-8">
+          <div class="text-5xl font-black gradient-text mb-2">On-demand</div>
+          <p class="text-gray-400">Scale support up or down — no retainers, no lock-ins</p>
+        </div>
+        <div class="p-8">
+          <div class="text-5xl font-black gradient-text mb-2">Fast</div>
+          <p class="text-gray-400">Tight deadlines? We understand print production pressure</p>
+        </div>
+        <div class="p-8">
+          <div class="text-5xl font-black gradient-text mb-2">Specialist</div>
+          <p class="text-gray-400">Deep expertise in large format, signage and print workflows</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLIENTS -->
+  <section class="py-20 bg-[#070b14]">
+    <div class="max-w-7xl mx-auto px-6">
+      <p class="text-center text-gray-500 text-sm font-medium uppercase tracking-widest mb-12">
+        Trusted by businesses across Australia
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-10">
+        {clients.map((c) => (
+          <div class="opacity-50 hover:opacity-100 transition-opacity duration-300">
+            <img src={c.logo} alt={c.name} class="h-10 w-auto object-contain filter brightness-0 invert" />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <section class="py-24 bg-gradient-to-r from-blue-900/40 via-blue-800/20 to-purple-900/40 border-y border-white/5">
+    <div class="max-w-3xl mx-auto px-6 text-center">
+      <h2 class="text-4xl md:text-5xl font-black mb-6">Ready to clear the bottleneck?</h2>
+      <p class="text-gray-300 text-lg mb-10">
+        Tell us about your project. We'll come back to you quickly with a quote and timeline.
+      </p>
+      <a href="/quote" class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white font-bold px-10 py-5 rounded-xl text-xl transition-all duration-150 hover:scale-105">
+        Get a Quote
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+        </svg>
+      </a>
+    </div>
+  </section>
+
+</Layout>
