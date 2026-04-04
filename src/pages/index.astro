@@ -41,12 +41,12 @@ const services = [
 ];
 
 const clients = [
-  { name: 'Signs Etc',  logo: '/client-logos/signs_etc.png' },
-  { name: 'Keatos',     logo: '/client-logos/keatos-logo-.png' },
-  { name: 'Clegg',      logo: '/client-logos/CLEGG_Logo_2021_edited.png' },
-  { name: 'Fab',        logo: '/client-logos/fab.png' },
-  { name: 'AP',         logo: '/client-logos/AP_logo.png' },
-  { name: 'Jacks',      logo: '/client-logos/jacks.png' },
+  { name: 'Signs Etc',  logo: '/client-logos/signs_etc.png',          imgClass: 'h-12 brightness-0 invert' },
+  { name: 'Keatos',     logo: '/client-logos/keatos-logo-.png',        imgClass: 'h-12' },
+  { name: 'Clegg',      logo: '/client-logos/CLEGG_Logo_2021_edited.png', imgClass: 'h-3' },
+  { name: 'Fab',        logo: '/client-logos/fab.png',                 imgClass: 'h-12' },
+  { name: 'AP',         logo: '/client-logos/AP_logo.png',             imgClass: 'h-12' },
+  { name: 'ASign',      logo: '/client-logos/ASign-Header.jpg',        imgClass: 'h-12' },
 ];
 ---
 
@@ -58,11 +58,13 @@ const clients = [
 
       <!-- Logo -->
       <div class="flex-shrink-0 fade-in-up delay-1">
-        <img
-          src="/press-help-logo-circle.svg"
-          alt="Press Help"
-          class="w-64 h-64 md:w-80 md:h-80 transition-all duration-300 hover:drop-shadow-[0_0_30px_rgba(59,130,246,0.7)]"
-        />
+        <a href="/services">
+          <img
+            src="/press-help-logo-circle.svg"
+            alt="Press Help"
+            class="w-64 h-64 md:w-80 md:h-80 transition-all duration-300 hover:drop-shadow-[0_0_30px_rgba(59,130,246,0.7)]"
+          />
+        </a>
       </div>
 
       <!-- Text -->
@@ -83,7 +85,7 @@ const clients = [
               <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
             </svg>
           </a>
-          <a href="/work" class="inline-flex items-center gap-2 border border-white/20 hover:border-white/40 text-white font-semibold px-8 py-4 rounded-xl text-lg transition-all duration-150 hover:bg-white/5">
+          <a href="/services" class="inline-flex items-center gap-2 border border-white/20 hover:border-white/40 text-white font-semibold px-8 py-4 rounded-xl text-lg transition-all duration-150 hover:bg-white/5">
             See Our Work
           </a>
         </div>
@@ -158,8 +160,8 @@ const clients = [
       </p>
       <div class="flex flex-wrap items-center justify-center gap-10">
         {clients.map((c) => (
-          <div class="opacity-50 hover:opacity-100 transition-opacity duration-300">
-            <img src={c.logo} alt={c.name} class="h-10 w-auto object-contain filter brightness-0 invert" />
+          <div class="opacity-60 hover:opacity-100 transition-opacity duration-300">
+            <img src={c.logo} alt={c.name} class={`${c.imgClass} w-auto object-contain`} />
           </div>
         ))}
       </div>
