@@ -8,6 +8,7 @@ const tutorials = [
     category: 'Nesting & Optimisation',
     status: 'published',
     image: '/images/deepnest.png',
+    url: 'https://www.youtube.com/watch?v=ag-hyaKFHy8&t=640s',
     summary: 'Deepnest is a free, open-source true-shape nesting application designed for laser cutters, plasma cutters, and CNC machines. This tutorial covers how to use it effectively within print and cut workflows — saving material and reducing waste.',
     tags: ['Deepnest', 'Nesting', 'CNC', 'Open Source'],
   },
@@ -64,7 +65,9 @@ const upcoming = [
                 ))}
               </div>
               <a
-                href={`/tutorials/${t.slug}`}
+                href={t.url ?? `/tutorials/${t.slug}`}
+                target={t.url ? '_blank' : undefined}
+                rel={t.url ? 'noopener noreferrer' : undefined}
                 class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white font-semibold px-5 py-2.5 rounded-lg text-sm transition-colors"
               >
                 Read tutorial
