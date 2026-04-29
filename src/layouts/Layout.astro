@@ -8,6 +8,8 @@ interface Props {
 
 const { title, description = 'Expert prepress and print production support for large format, signage, and print industries.' } = Astro.props;
 const currentPath = Astro.url.pathname;
+const canonicalURL = new URL(currentPath, Astro.site);
+const ogImage = new URL('/logos/Press_help_logo_circle.png', Astro.site);
 
 const navLinks = [
   { href: '/',           label: 'Home' },
@@ -25,7 +27,23 @@ const navLinks = [
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
     <title>{title} — PressHelp</title>
-    <link rel="icon" type="image/svg+xml" href="/logos/Press_help_logo_circle.png" />
+
+    <!-- Open Graph / link preview -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PressHelp" />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:title" content={`${title} — PressHelp`} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:alt" content="PressHelp logo" />
+
+    <!-- Twitter / iMessage fallback -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={`${title} — PressHelp`} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <link rel="icon" type="image/png" href="/logos/Press_help_logo_circle.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
