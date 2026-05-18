@@ -29,6 +29,7 @@ Where required, we can produce STL files for CNC or routed components, ensuring 
 
 Useful for client approvals, installation briefings, and sales presentations. We work with complex architectural environments and can composite renders into real photography.`,
     image: '/images/3D_visual.png',
+    video: '/videos/entrance_small.mp4',
   },
   {
     id: 'fleet',
@@ -72,14 +73,28 @@ If you have InDesign, Affinity Publisher, or PDF-based documents that need profe
           id={s.id}
           class={`card-glow bg-[#111827] border border-white/5 rounded-2xl overflow-hidden flex flex-col ${i % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'}`}
         >
-          <!-- Image -->
-          <div class="md:w-2/5 flex-shrink-0 cursor-zoom-in" onclick={`openLightbox('${s.lightboxImage ?? s.image}', '${s.title}')`}>
-            <img
-              src={s.image}
-              alt={s.title}
-              class="w-full h-64 md:h-full object-cover hover:opacity-90 transition-opacity duration-150"
-            />
-          </div>
+          <!-- Image or video -->
+          {s.video ? (
+            <div class="md:w-2/5 flex-shrink-0">
+              <video
+                src={s.video}
+                poster={s.image}
+                autoplay
+                loop
+                muted
+                playsinline
+                class="w-full h-64 md:h-full object-cover"
+              />
+            </div>
+          ) : (
+            <div class="md:w-2/5 flex-shrink-0 cursor-zoom-in" onclick={`openLightbox('${s.lightboxImage ?? s.image}', '${s.title}')`}>
+              <img
+                src={s.image}
+                alt={s.title}
+                class="w-full h-64 md:h-full object-cover hover:opacity-90 transition-opacity duration-150"
+              />
+            </div>
+          )}
           <!-- Text -->
           <div class="p-10 flex flex-col justify-center">
             <div class="text-4xl mb-4">{s.icon}</div>
